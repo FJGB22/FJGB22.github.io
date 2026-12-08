@@ -140,21 +140,21 @@
       <!-- Other projects: copy one .card block to add a new project -->
       <div class="grid">
         <article class="card">
-          <p class="tag">Self-initiated → team of 5 · Embedded Systems course · 2026 - ongoing</p>
+          <p class="tag">Self-initiated · individual · 2026 - ongoing</p>
           <h3>Mika IoT: Voice Assistant Satellite</h3>
           <p>
-            An Alexa-style voice assistant: Mika moved off the screen and into a small
+            An Alexa-style voice assistant: the server side of Mika for a small
             ESP32-S3 device. The device streams 20 ms audio frames over WebSocket; the
             server detects when you stop talking, transcribes locally with Whisper, asks
-            Gemini, and sends the answer back. It announces itself as
-            <span class="mono">mika.local</span> over mDNS, so the device finds it on any
-            Wi-Fi without being reflashed. Spoken replies are next.
+            Gemini, and answers in Mika's voice (Edge TTS, with Piper on the laptop as a
+            fallback). It announces itself as <span class="mono">mika.local</span> over
+            mDNS, so the device finds it on any Wi-Fi without being reflashed.
           </p>
           <p>
             Protocol rules live apart from the network code, so the transport can change
-            without touching them, and 80+ tests run without a microphone, network or API key.
+            without touching them, and 150+ tests run without a microphone, network or API key.
           </p>
-          <p class="role"><span class="mono">My role:</span> the backend, the Python server the device talks to. A teammate builds the ESP32 firmware.</p>
+          <p class="role"><span class="mono">My role:</span> everything in the repo, built solo: the server, the protocol and the tests. A simulated device (<span class="mono">fake_satellite</span>) stands in for the hardware during development.</p>
           <div class="chips">
             <span>Python</span><span>asyncio</span><span>WebSocket</span><span>mDNS</span><span>faster-whisper</span><span>Gemini API</span><span>pytest</span>
           </div>
@@ -243,7 +243,7 @@
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container contact">
       <h2 class="section-title"><span class="mono">04</span> Contact</h2>
-      <p class="lead">Open to internship opportunities. The fastest way to reach me is email.</p>
+      <p class="lead">Open to a full-time, 12-month internship from February 2027 to January 2028, remote included. The fastest way to reach me is email.</p>
       <div class="contact-links">
         <a href="mailto:kuniardijonathan@gmail.com" class="btn btn-primary">kuniardijonathan@gmail.com</a>
         <a href="https://github.com/FJGB22" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
