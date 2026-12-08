@@ -39,9 +39,9 @@
 </header>
 
 <h2>Professional Summary</h2>
-<p>Computer Science student at BINUS University (Intelligent Systems, GPA 3.72/4.00) who works in Python with pandas and PyTorch
-and judges every model against a baseline. Cleaned and backtested one million real retail transactions, and compared transfer-learning
-and generative models under fixed splits, seeds, and metrics. Available for a full-time, 12-month internship from February 2027 to
+<p>Computer Science student at BINUS University (Intelligent Systems, GPA 3.72/4.00) who works in Python (pandas, PyTorch) and SQL
+and judges every model against a baseline. Cleaned and backtested one million real retail transactions, segmented their customers in SQL,
+and compared transfer-learning and generative models under fixed splits, seeds, and metrics. Available for a full-time, 12-month internship from February 2027 to
 January 2028; open to remote work.</p>
 
 <h2>Education</h2>
@@ -62,6 +62,14 @@ Structures; in progress: Deep Learning, Speech Recognition</p>
   <li>Scored with WAPE and bias instead of MAPE: the 4-week average had the lowest error (WAPE 44.6%) but under-forecast by 18%,
   because demand rose about 80% in the pre-Christmas test weeks; documented this as the bar any real model must beat.</li>
 </ul>
+<div class="row"><div><b>Retail Customer Analysis in SQL</b> | SQL (DuckDB), Python, pytest</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/retail-customer-sql · individual, self-initiated</p>
+<ul>
+  <li>Wrote the analysis as SQL views over the same 1M transactions: monthly revenue, RFM scores with NTILE window functions, and
+  monthly cohort retention built from CTEs; each view is tested against a small hand-checked dataset.</li>
+  <li>Found that the top 25% of customers (champions) bring in 68.9% of identified-customer revenue, and flagged that the first
+  cohort's 35% next-month retention is inflated because the data starts in that month.</li>
+</ul>
 <div class="row"><div><b>Transfer Learning with Limited Data</b> | PyTorch, torchvision, scikit-learn, Grad-CAM</div><div class="date">2026</div></div>
 <p class="sub">github.com/FJGB22/Tugas05-TransferLearning · Deep Learning course, individual</p>
 <ul>
@@ -80,8 +88,8 @@ Structures; in progress: Deep Learning, Speech Recognition</p>
 <div class="row"><div><b>Mika: AI VTuber</b> | Python, asyncio, Gemini API, faster-whisper, edge-tts</div><div class="date">2026 - Present</div></div>
 <p class="sub">github.com/FJGB22/ai-vtuber · individual, self-initiated</p>
 <ul>
-  <li>Built a real-time voice AI pipeline and a measurement bench before optimizing: first audio at 4.4 s (median of 3 runs), which
-  showed the bottleneck was speech start-up, not the model; persona rules held in 27/27 turns across 3 drift runs.</li>
+  <li>Built a real-time voice AI pipeline and a measurement bench before optimizing: first audio at 4.4 s (median of 3 runs), so the
+  next target is time-to-first-sentence and speech start-up, not a bigger model.</li>
 </ul>
 
 <h2>Organizational Experience</h2>
@@ -99,8 +107,8 @@ Structures; in progress: Deep Learning, Speech Recognition</p>
 <div class="skills">
   <p><b>Data &amp; ML:</b> pandas, NumPy, scikit-learn, PyTorch, torchvision, matplotlib; data cleaning, time-series backtesting, transfer learning</p>
   <p><b>Evaluation:</b> WAPE and bias, accuracy and macro-F1, confusion matrix, Grad-CAM, MSE/PSNR/SSIM, FID; fixed seeds and splits</p>
-  <p><b>Programming:</b> Python (primary), SQL (basic queries); Java, TypeScript, HTML, CSS (foundational)</p>
-  <p><b>Tools &amp; Practices:</b> Git &amp; GitHub, Jupyter, Google Colab, pytest, Ruff, pre-commit hooks, Google Sheets, VS Code</p>
+  <p><b>Programming:</b> Python (primary), SQL (CTEs, window functions); Java, TypeScript, HTML, CSS (foundational)</p>
+  <p><b>Tools &amp; Practices:</b> DuckDB, Git &amp; GitHub, Jupyter, Google Colab, pytest, Ruff, pre-commit hooks, Google Sheets, VS Code</p>
   <p><b>Spoken Languages:</b> Indonesian (native), English (intermediate)</p>
 </div>
 </body>
