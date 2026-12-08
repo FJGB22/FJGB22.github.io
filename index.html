@@ -34,6 +34,7 @@
       <a href="#top" class="logo">jk<span class="accent">.</span></a>
       <nav class="nav-links">
         <a href="#projects">Projects</a>
+        <a href="#data">Data &amp; ML</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
@@ -49,8 +50,9 @@
       <p class="eyebrow">Computer Science · Intelligent Systems · BINUS University</p>
       <h1>Hi, I'm Jonathan.<br>I build AI that <span class="accent">talks back.</span></h1>
       <p class="lead">
-        I'm a CS student focused on real-time conversational AI: voice pipelines,
-        LLM-powered characters, and the small engineering decisions that make them feel alive.
+        I'm a CS student who builds AI and data projects and judges them by the numbers:
+        real-time voice pipelines and LLM-powered characters, plus forecasting and
+        deep-learning experiments with honest evaluation.
         Currently building <strong>Mika</strong>, an AI VTuber, from the ground up.
       </p>
       <div class="hero-actions">
@@ -58,6 +60,7 @@
         <a href="https://github.com/FJGB22" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/jonathankuniardi/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="cv.pdf" class="btn btn-ghost" target="_blank">Download CV</a>
+        <a href="cv-data.pdf" class="btn btn-ghost" target="_blank">Data science CV</a>
       </div>
     </section>
 
@@ -165,9 +168,107 @@
       </div>
     </section>
 
+    <!-- ============ DATA & ML ============ -->
+    <section id="data" class="section container">
+      <h2 class="section-title"><span class="mono">02</span> Data &amp; ML</h2>
+
+      <article class="featured">
+        <div class="featured-head">
+          <div>
+            <p class="tag">Self-initiated · individual · 2026</p>
+            <h3>Retail Forecast Check</h3>
+            <p class="featured-sub">Which simple sales forecast should a store trust for its weekly stock order? Tested on one million real transactions.</p>
+          </div>
+          <a href="https://github.com/FJGB22/retail-forecast-check" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+
+        <div class="featured-body">
+          <div class="featured-text">
+            <h4>What it does</h4>
+            <ul class="bullets">
+              <li><strong>Audited cleaning:</strong> 1,067,371 invoice lines from the UCI Online Retail II dataset go in, 1,003,213 come out, and every removed row is counted under the rule it broke (duplicates, cancellations, fees, bad quantities or prices).</li>
+              <li><strong>Honest weekly series:</strong> weeks with no sales count as 0 and partial first and last weeks are dropped, so a half week never looks like a sales collapse.</li>
+              <li><strong>Leak-free backtest:</strong> three baselines forecast one week ahead over the last 12 weeks, each seeing only data from before the week it predicts. 720 forecasts in total, on the top 20 products.</li>
+            </ul>
+
+            <h4>What I found</h4>
+            <p>
+              The 4-week average missed least, but it under-forecast by <strong>18%</strong>:
+              trusting it means running out of stock. The test weeks were the pre-Christmas
+              run-up, when weekly demand for these products rose from about 6,200 to 11,200
+              units, and a trailing average always lags a rise like that. Same week last year
+              got the level right but the timing wrong. The next model has to beat these numbers
+              to be worth using.
+            </p>
+          </div>
+
+          <div>
+            <table class="result-table" aria-label="Backtest results">
+              <caption class="stat-label">Last 12 weeks, one week ahead</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">WAPE</th><th scope="col">Bias</th></tr></thead>
+              <tbody>
+                <tr class="best"><td>4-week avg</td><td>44.6%</td><td>−18.4%</td></tr>
+                <tr><td>Last week</td><td>54.6%</td><td>−7.7%</td></tr>
+                <tr><td>Same week last year</td><td>72.5%</td><td>−1.0%</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">WAPE = total miss ÷ total sold. Negative bias = stockout risk.</p>
+            <div class="stat">
+              <span class="stat-num">1.0M</span><span class="stat-label">rows cleaned</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chips">
+          <span>Python</span><span>pandas</span><span>matplotlib</span><span>pytest</span>
+          <span>time-series backtesting</span><span>WAPE &amp; bias</span>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="card">
+          <p class="tag">Deep Learning course · individual · 2026</p>
+          <h3>Transfer Learning with Limited Data</h3>
+          <p>
+            ResNet-18 trained three ways on about 2,000 images of 10 Oxford-IIIT Pet breeds:
+            from scratch, as a frozen feature extractor, and fine-tuned. From scratch reached
+            48.7% test accuracy; training only the 5,130-parameter head reached 95.7%.
+            A fine-tuned EfficientNet-B0 did best at <strong>98.0%</strong> (macro-F1 0.98).
+          </p>
+          <p>
+            A no-augmentation control scored 95.0% against 94.0% with augmentation, so
+            augmentation did not help on this split. Grad-CAM and a review of misclassified
+            images show what the model actually looks at.
+          </p>
+          <div class="chips">
+            <span>PyTorch</span><span>torchvision</span><span>scikit-learn</span><span>Grad-CAM</span>
+          </div>
+          <a href="https://github.com/FJGB22/Tugas05-TransferLearning" class="link" target="_blank" rel="noopener">github.com/FJGB22/Tugas05-TransferLearning ↗</a>
+        </article>
+
+        <article class="card">
+          <p class="tag">Deep Learning course · individual · 2026</p>
+          <h3>Six Generative Models, One Fair Comparison</h3>
+          <p>
+            Two autoencoders, a VAE, two GANs and a diffusion model (DDPM) trained on
+            Fashion-MNIST with the same split, seed and metrics: MSE, PSNR, SSIM and FID.
+          </p>
+          <p>
+            DDPM produced the most realistic images (FID <strong>28.0</strong>), but DCGAN came
+            close at 31.9 while generating a batch over 4,000× faster on CPU (22 ms against 94 s):
+            a small quality gap for a huge speed gain.
+          </p>
+          <div class="chips">
+            <span>PyTorch</span><span>scikit-image</span><span>FID</span><span>reproducible pipeline</span>
+          </div>
+          <a href="https://github.com/FJGB22/dl-sesi07-generative-models" class="link" target="_blank" rel="noopener">github.com/FJGB22/dl-sesi07-generative-models ↗</a>
+        </article>
+      </div>
+    </section>
+
     <!-- ============ EXPERIENCE ============ -->
     <section id="experience" class="section container">
-      <h2 class="section-title"><span class="mono">02</span> Experience</h2>
+      <h2 class="section-title"><span class="mono">03</span> Experience</h2>
 
       <div class="timeline">
         <div class="t-item">
@@ -213,12 +314,16 @@
 
     <!-- ============ SKILLS ============ -->
     <section id="skills" class="section container">
-      <h2 class="section-title"><span class="mono">03</span> Skills</h2>
+      <h2 class="section-title"><span class="mono">04</span> Skills</h2>
 
       <div class="skills">
         <div class="skill-group">
           <h3>Languages</h3>
-          <p>Python · HTML · CSS · TypeScript (basics) · Java (basics)</p>
+          <p>Python · SQL (basics) · HTML · CSS · TypeScript (basics) · Java (basics)</p>
+        </div>
+        <div class="skill-group">
+          <h3>Data &amp; ML</h3>
+          <p>pandas · NumPy · scikit-learn · PyTorch · matplotlib · backtesting · evaluation metrics (WAPE, macro-F1, SSIM, FID)</p>
         </div>
         <div class="skill-group">
           <h3>AI &amp; Voice</h3>
@@ -242,13 +347,14 @@
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container contact">
-      <h2 class="section-title"><span class="mono">04</span> Contact</h2>
+      <h2 class="section-title"><span class="mono">05</span> Contact</h2>
       <p class="lead">Open to a full-time, 12-month internship from February 2027 to January 2028, remote included. The fastest way to reach me is email.</p>
       <div class="contact-links">
         <a href="mailto:kuniardijonathan@gmail.com" class="btn btn-primary">kuniardijonathan@gmail.com</a>
         <a href="https://github.com/FJGB22" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/jonathankuniardi/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="cv.pdf" class="btn btn-ghost" target="_blank">Download CV</a>
+        <a href="cv-data.pdf" class="btn btn-ghost" target="_blank">Data science CV</a>
       </div>
     </section>
 

@@ -276,6 +276,25 @@ a { color: inherit; }
 .card-empty { border-style: dashed; background: transparent; }
 .link { color: var(--accent); font-family: var(--font-mono); font-size: 0.85rem; }
 
+/* Results table in the Data & ML featured card */
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.result-table caption { text-align: left; margin-bottom: 8px; }
+.result-table th,
+.result-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.result-table th:first-child,
+.result-table td:first-child { text-align: left; }
+.result-table th { font-weight: 500; color: var(--muted); }
+.result-table .best td { color: var(--accent); font-weight: 600; }
+.table-note { color: var(--muted); font-size: 0.75rem; margin-top: 8px; }
+
 /* ============================================
    9. EXPERIENCE TIMELINE
    ============================================ */

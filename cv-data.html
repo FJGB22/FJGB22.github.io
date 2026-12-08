@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jonathan Kuniardi CV - Data Science</title>
+<!-- Source for cv-data.pdf (data science / analyst applications). cv.html stays the AI & backend version.
+     To update: edit this file, open it in Chrome, Print > Save as PDF
+     (A4, margins: none, background graphics off), save as cv-data.pdf. -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 8.9pt; line-height: 1.28; color: #111;
+    width: 210mm; padding: 13mm 14mm 10mm 14mm;
+  }
+  header { text-align: center; }
+  h1 { font-size: 22pt; letter-spacing: 0.5pt; line-height: 1.1; }
+  .title { font-size: 9.5pt; letter-spacing: 2.2pt; margin-top: 3pt; text-transform: uppercase; }
+  .contact { border-top: 0.8pt solid #333; border-bottom: 0.8pt solid #333; margin-top: 5pt; padding: 3pt 0; font-size: 8.4pt; line-height: 1.35; }
+  .contact span + span::before { content: " | "; color: #555; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.4pt; border-bottom: 0.8pt solid #333; margin: 7pt 0 3pt; padding-bottom: 1pt; }
+  .row { display: flex; justify-content: space-between; gap: 8pt; margin-top: 3pt; }
+  .row .date { white-space: nowrap; }
+  .sub { font-style: italic; color: #444; }
+  ul { margin: 1pt 0 0 14pt; }
+  li { margin-top: 0.6pt; }
+  .skills p { margin-top: 1pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>JONATHAN KUNIARDI</h1>
+  <div class="title">Data Science &amp; Machine Learning Intern</div>
+  <div class="contact">
+    <div><span>North Jakarta, Indonesia</span><span>kuniardijonathan@gmail.com</span></div>
+    <div><span>linkedin.com/in/jonathankuniardi</span><span>fjgb22.github.io</span><span>github.com/FJGB22</span></div>
+  </div>
+</header>
+
+<h2>Professional Summary</h2>
+<p>Computer Science student at BINUS University (Intelligent Systems, GPA 3.72/4.00) who works in Python with pandas and PyTorch
+and judges every model against a baseline. Cleaned and backtested one million real retail transactions, and compared transfer-learning
+and generative models under fixed splits, seeds, and metrics. Available for a full-time, 12-month internship from February 2027 to
+January 2028; open to remote work.</p>
+
+<h2>Education</h2>
+<div class="row"><div><b>Bachelor of Computer Science</b> | Intelligent Systems | BINUS University, Jakarta</div><div class="date">Sep 2024 - Present</div></div>
+<p class="sub">GPA 3.72 / 4.00 · Semester 5 · Expected graduation 2028</p>
+<p><b>Relevant Coursework:</b> Machine Learning, Artificial Intelligence, Natural Language Processing, Computer Vision, Data
+Structures; in progress: Deep Learning, Speech Recognition</p>
+<div class="row"><div><b>SMA Permai</b> | Natural Sciences (IPA), Jakarta</div><div class="date">2021 - 2024</div></div>
+
+<h2>Data &amp; ML Projects</h2>
+<div class="row"><div><b>Retail Forecast Check</b> | Python, pandas, matplotlib, pytest</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/retail-forecast-check · individual, self-initiated</p>
+<ul>
+  <li>Cleaned 1,067,371 invoice lines from the UCI Online Retail II dataset down to 1,003,213, counting every removed row under the
+  rule it broke (33,663 duplicates, 19,494 cancellations, 4,885 non-product codes, invalid quantities and prices).</li>
+  <li>Built weekly unit series for the top 20 products with zero-filled gaps and partial edge weeks removed, then backtested three
+  baselines one week ahead over 12 weeks (720 forecasts), each forecast seeing only earlier data.</li>
+  <li>Scored with WAPE and bias instead of MAPE: the 4-week average had the lowest error (WAPE 44.6%) but under-forecast by 18%,
+  because demand rose about 80% in the pre-Christmas test weeks; documented this as the bar any real model must beat.</li>
+</ul>
+<div class="row"><div><b>Transfer Learning with Limited Data</b> | PyTorch, torchvision, scikit-learn, Grad-CAM</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/Tugas05-TransferLearning · Deep Learning course, individual</p>
+<ul>
+  <li>Compared training from scratch, feature extraction, and fine-tuning of ResNet-18 on ~2,000 images in 10 classes with a stratified
+  70/15/15 split and early stopping: 48.7% test accuracy from scratch vs 95.7% training only a 5,130-parameter head.</li>
+  <li>Reached 98.0% test accuracy (macro-F1 0.98) with fine-tuned EfficientNet-B0; ran a no-augmentation control (95.0% vs 94.0%)
+  and reviewed misclassified images and Grad-CAM maps instead of reporting accuracy alone.</li>
+</ul>
+<div class="row"><div><b>Six Generative Models, One Fair Comparison</b> | PyTorch, scikit-image, pytorch-fid</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/dl-sesi07-generative-models · Deep Learning course, individual</p>
+<ul>
+  <li>Trained AE, sparse AE, VAE, GAN, DCGAN, and DDPM on Fashion-MNIST under one split and seed, scored with MSE, PSNR, SSIM, and FID
+  in a scripted pipeline that regenerates every reported number from saved JSON results.</li>
+  <li>Found DCGAN within reach of DDPM on image quality (FID 31.9 vs 28.0) while sampling over 4,000x faster on CPU.</li>
+</ul>
+<div class="row"><div><b>Mika: AI VTuber</b> | Python, asyncio, Gemini API, faster-whisper, edge-tts</div><div class="date">2026 - Present</div></div>
+<p class="sub">github.com/FJGB22/ai-vtuber · individual, self-initiated</p>
+<ul>
+  <li>Built a real-time voice AI pipeline and a measurement bench before optimizing: first audio at 4.4 s (median of 3 runs), which
+  showed the bottleneck was speech start-up, not the model; persona rules held in 27/27 turns across 3 drift runs.</li>
+</ul>
+
+<h2>Organizational Experience</h2>
+<div class="row"><div><b>Binusian Gaming (BG)</b> | Regional Secretary, Kemanggisan | Jakarta</div><div class="date">Jan 2026 - Present</div></div>
+<ul>
+  <li>Own the formal documentation of a region with ~30 committee members and 100+ members per intake: meeting minutes,
+  event proposals, accountability reports (LPJ), and MoU/MoA; activist since Nov 2024.</li>
+</ul>
+<div class="row"><div><b>BINUS Student Mentoring</b> | Academic Mentor | Jakarta</div><div class="date">Sep 2025 - Jan 2026</div></div>
+<ul>
+  <li>Mentored a group of 5 junior students for a full semester, giving on-demand help across most of their courses.</li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Data &amp; ML:</b> pandas, NumPy, scikit-learn, PyTorch, torchvision, matplotlib; data cleaning, time-series backtesting, transfer learning</p>
+  <p><b>Evaluation:</b> WAPE and bias, accuracy and macro-F1, confusion matrix, Grad-CAM, MSE/PSNR/SSIM, FID; fixed seeds and splits</p>
+  <p><b>Programming:</b> Python (primary), SQL (basic queries); Java, TypeScript, HTML, CSS (foundational)</p>
+  <p><b>Tools &amp; Practices:</b> Git &amp; GitHub, Jupyter, Google Colab, pytest, Ruff, pre-commit hooks, Google Sheets, VS Code</p>
+  <p><b>Spoken Languages:</b> Indonesian (native), English (intermediate)</p>
+</div>
+</body>
+</html>
