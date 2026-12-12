@@ -39,10 +39,10 @@
 </header>
 
 <h2>Professional Summary</h2>
-<p>Computer Science student at BINUS University (Intelligent Systems, GPA 3.72/4.00) who works in Python (pandas, PyTorch) and SQL
-and judges every model against a baseline. Cleaned and backtested one million real retail transactions, segmented their customers in SQL,
-and compared transfer-learning and generative models under fixed splits, seeds, and metrics. Available for a full-time, 12-month internship from February 2027 to
-January 2028; open to remote work.</p>
+<p>Computer Science student at BINUS University (Intelligent Systems, GPA 3.72/4.00) who works in Python and SQL and judges every
+model against a simple baseline. Built a churn model with leak-free time-based validation, fine-tuned IndoBERT for Indonesian
+sentiment, analyzed a 90,000-player A/B test, and backtested forecasts on one million retail transactions. Available for a full-time,
+12-month internship from February 2027 to January 2028; open to remote work.</p>
 
 <h2>Education</h2>
 <div class="row"><div><b>Bachelor of Computer Science</b> | Intelligent Systems | BINUS University, Jakarta</div><div class="date">Sep 2024 - Present</div></div>
@@ -52,44 +52,40 @@ Technology, Basic Statistics, Linear Algebra, Data Structures; in progress: Deep
 <div class="row"><div><b>SMA Permai</b> | Natural Sciences (IPA), Jakarta</div><div class="date">2021 - 2024</div></div>
 
 <h2>Data &amp; ML Projects</h2>
+<div class="row"><div><b>Customer Churn Model</b> | Python, scikit-learn, DuckDB SQL, pytest</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/customer-churn-model · individual, self-initiated</p>
+<ul>
+  <li>Predicted 90-day churn for 2,768 active retail customers from SQL features built only from earlier purchases: logistic
+  regression reached ROC-AUC 0.762 on an unseen month, against 0.657 for a recency rule.</li>
+  <li>Kept the test honest with time-based monthly snapshots whose labels end before the evaluation date, a test that a later order
+  changes no feature, and a redundant revenue feature removed after it distorted feature importance.</li>
+</ul>
+<div class="row"><div><b>Indonesian Sentiment: IndoBERT vs TF-IDF</b> | PyTorch, Hugging Face Transformers, scikit-learn</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/indonesian-sentiment · individual, self-initiated</p>
+<ul>
+  <li>Fine-tuned IndoBERT on 10,919 informal Indonesian reviews (IndoNLU SmSA) to macro-F1 0.921 on test, against 0.776 for a tuned
+  TF-IDF baseline: a gain of 0.145 (paired bootstrap 95% CI 0.104 to 0.190).</li>
+  <li>Weighed the cost as well as the score: IndoBERT is about 1,000x slower per text on a CPU.</li>
+</ul>
+<div class="row"><div><b>Game A/B Test: Does a Later Gate Keep Players?</b> | Python, SciPy, DuckDB SQL, pytest</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/game-ab-test · individual, self-initiated</p>
+<ul>
+  <li>Analyzed a real A/B test of 90,189 mobile-game players with 7-day retention fixed as the primary metric before reading results:
+  moving the first gate from level 30 to 40 cut it by 0.82 pp (95% CI -1.33 to -0.31, Holm-adjusted p = 0.005).</li>
+  <li>Checked the experiment before the effect: a sample ratio mismatch (p = 0.009), 2,000 A/A splits (4.6% false positives), and power.</li>
+</ul>
 <div class="row"><div><b>Retail Forecast Check</b> | Python, pandas, matplotlib, pytest</div><div class="date">2026</div></div>
 <p class="sub">github.com/FJGB22/retail-forecast-check · individual, self-initiated</p>
 <ul>
-  <li>Cleaned 1,067,371 invoice lines from the UCI Online Retail II dataset down to 1,003,213, counting every removed row under the
-  rule it broke (33,663 duplicates, 19,494 cancellations, 4,885 non-product codes, invalid quantities and prices).</li>
-  <li>Built weekly unit series for the top 20 products with zero-filled gaps and partial edge weeks removed, then backtested three
-  baselines one week ahead over 12 weeks (720 forecasts), each forecast seeing only earlier data.</li>
-  <li>Scored with WAPE and bias instead of MAPE: the 4-week average had the lowest error (WAPE 44.6%) but under-forecast by 18%,
-  because demand rose about 80% in the pre-Christmas test weeks; documented this as the bar any real model must beat.</li>
+  <li>Cleaned 1,067,371 UCI Online Retail II invoice lines to 1,003,213, logging every removed row under the rule it broke, and
+  backtested three baselines one week ahead over 12 weeks (720 forecasts), each forecast seeing only earlier data.</li>
+  <li>Scored with WAPE and bias instead of MAPE: the 4-week average had the lowest error (WAPE 44.6%) but under-forecast by 18%.</li>
 </ul>
 <div class="row"><div><b>Retail Customer Analysis in SQL</b> | SQL (DuckDB), Python, pytest</div><div class="date">2026</div></div>
 <p class="sub">github.com/FJGB22/retail-customer-sql · individual, self-initiated</p>
 <ul>
-  <li>Wrote the analysis as SQL views over the same 1M transactions: monthly revenue, RFM scores with NTILE window functions, and
-  monthly cohort retention built from CTEs; each view is tested against a small hand-checked dataset.</li>
-  <li>Found that the top 25% of customers (champions) bring in 68.9% of identified-customer revenue, and flagged that the first
-  cohort's 35% next-month retention is inflated because the data starts in that month.</li>
-</ul>
-<div class="row"><div><b>Transfer Learning with Limited Data</b> | PyTorch, torchvision, scikit-learn, Grad-CAM</div><div class="date">2026</div></div>
-<p class="sub">github.com/FJGB22/Tugas05-TransferLearning · Deep Learning course, individual</p>
-<ul>
-  <li>Compared training from scratch, feature extraction, and fine-tuning of ResNet-18 on ~2,000 images in 10 classes with a stratified
-  70/15/15 split and early stopping: 48.7% test accuracy from scratch vs 95.7% training only a 5,130-parameter head.</li>
-  <li>Reached 98.0% test accuracy (macro-F1 0.98) with fine-tuned EfficientNet-B0; ran a no-augmentation control (95.0% vs 94.0%)
-  and reviewed misclassified images and Grad-CAM maps instead of reporting accuracy alone.</li>
-</ul>
-<div class="row"><div><b>Six Generative Models, One Fair Comparison</b> | PyTorch, scikit-image, pytorch-fid</div><div class="date">2026</div></div>
-<p class="sub">github.com/FJGB22/dl-sesi07-generative-models · Deep Learning course, individual</p>
-<ul>
-  <li>Trained AE, sparse AE, VAE, GAN, DCGAN, and DDPM on Fashion-MNIST under one split and seed, scored with MSE, PSNR, SSIM, and FID
-  in a scripted pipeline that regenerates every reported number from saved JSON results.</li>
-  <li>Found DCGAN within reach of DDPM on image quality (FID 31.9 vs 28.0) while sampling over 4,000x faster on CPU.</li>
-</ul>
-<div class="row"><div><b>Mika: AI VTuber</b> | Python, asyncio, Gemini API, faster-whisper, edge-tts</div><div class="date">2026 - Present</div></div>
-<p class="sub">github.com/FJGB22/ai-vtuber · individual, self-initiated</p>
-<ul>
-  <li>Built a real-time voice AI pipeline and a measurement bench before optimizing: first audio at 4.4 s (median of 3 runs), so the
-  next target is time-to-first-sentence and speech start-up, not a bigger model.</li>
+  <li>Wrote monthly revenue, RFM scores (NTILE window functions) and cohort retention (CTEs) as tested SQL views; the top 25% of
+  customers bring in 68.9% of known-customer revenue.</li>
 </ul>
 
 <h2>Organizational Experience</h2>
@@ -105,9 +101,10 @@ Technology, Basic Statistics, Linear Algebra, Data Structures; in progress: Deep
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Data &amp; ML:</b> pandas, NumPy, scikit-learn, PyTorch, torchvision, matplotlib; data cleaning, time-series backtesting, transfer learning</p>
-  <p><b>Evaluation:</b> WAPE and bias, accuracy and macro-F1, confusion matrix, Grad-CAM, MSE/PSNR/SSIM, FID; fixed seeds and splits</p>
-  <p><b>Programming:</b> Python (primary), SQL (CTEs, window functions); Java, TypeScript, HTML, CSS (foundational)</p>
+  <p><b>Data &amp; ML:</b> pandas, NumPy, SciPy, scikit-learn, PyTorch, Hugging Face Transformers, matplotlib</p>
+  <p><b>Statistics &amp; Experiments:</b> A/B testing, z-test, bootstrap CIs, power and MDE, Holm correction, SRM checks</p>
+  <p><b>Evaluation:</b> ROC-AUC, PR-AUC, macro-F1, WAPE and bias, permutation importance, confusion matrix; fixed seeds and splits</p>
+  <p><b>Programming:</b> Python (primary), SQL (CTEs, window functions, table macros); Java, TypeScript, HTML, CSS (foundational)</p>
   <p><b>Tools &amp; Practices:</b> DuckDB, Git &amp; GitHub, Jupyter, Google Colab, pytest, Ruff, pre-commit hooks, Google Sheets, VS Code</p>
   <p><b>Spoken Languages:</b> Indonesian (native), English (intermediate)</p>
 </div>

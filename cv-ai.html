@@ -40,8 +40,8 @@
 
 <h2>Professional Summary</h2>
 <p>Computer Science student at BINUS University (Intelligent Systems, GPA 3.72/4.00) who builds voice-driven AI systems in
-Python. Built a real-time AI VTuber pipeline and measured where its latency goes, and a tested voice-assistant server for an
-ESP32 device. Available for a full-time, 12-month internship from February 2027 to January 2028; open to remote work.</p>
+Python. Built a real-time AI VTuber pipeline and measured where its latency goes, a tested voice-assistant server for an
+ESP32 device, and a fine-tuned IndoBERT sentiment model. Available for a full-time, 12-month internship from February 2027 to January 2028; open to remote work.</p>
 
 <h2>Education</h2>
 <div class="row"><div><b>Bachelor of Computer Science</b> | Intelligent Systems | BINUS University, Jakarta</div><div class="date">Sep 2024 - Present</div></div>
@@ -54,11 +54,9 @@ Structures, Software Engineering, Embedded Systems; in progress: Speech Recognit
 <div class="row"><div><b>Mika IoT: Voice Assistant Satellite</b> | Python, asyncio, WebSocket, faster-whisper, Gemini API, mDNS, pytest</div><div class="date">2026 - Present</div></div>
 <p class="sub">github.com/FJGB22/mika-voice-assistant · individual, self-initiated</p>
 <ul>
-  <li>Built a voice-assistant server for an ESP32-S3 device: it receives 20 ms audio frames over WebSocket, detects the end of
-  speech, transcribes locally with faster-whisper, and answers with Gemini as text and speech (Edge TTS, with local Piper as
-  a fallback), keeping a separate conversation memory per connection.</li>
-  <li>Made the server discoverable as mika.local over mDNS, so a device finds it on any Wi-Fi without reflashing, with a LAN-IP
-  fallback for networks that block multicast.</li>
+  <li>Built a voice-assistant server for an ESP32-S3 device: 20 ms audio frames over WebSocket, end-of-speech detection, local
+  faster-whisper transcription, and Gemini replies as text and speech (Edge TTS, Piper fallback), with memory per connection.</li>
+  <li>Made the server discoverable as mika.local over mDNS, with a LAN-IP fallback for networks that block multicast.</li>
   <li>Developed each stage test-first against a 150+ test suite that runs without a microphone, network, or API key; a pre-commit
   hook blocks any commit that fails lint, format, or tests.</li>
 </ul>
@@ -67,18 +65,21 @@ Structures, Software Engineering, Embedded Systems; in progress: Speech Recognit
 <ul>
   <li>Designed a real-time voice pipeline of 6 decoupled modules (speech recognition, turn-taking, streaming LLM, interruptible
   speech output, avatar control, configuration), mixing a microphone thread with asyncio.</li>
-  <li>Implemented sentence-level streaming so speech starts before the reply is finished, and an audio queue that stops when
-  the user speaks.</li>
+  <li>Streamed replies sentence by sentence so speech starts early, with an audio queue that stops when the user speaks.</li>
   <li>Built a measurement bench: first audio arrives at 4.4 s (median of 3 runs), and the current endpoint returns each reply in one
   piece, so the next target is time-to-first-sentence and TTS start-up, not a bigger model.</li>
-  <li>Tested the persona under pressure: 5/5 classic prompt-injection attacks deflected in character, and persona rules held in
-  27/27 turns across 3 drift runs.</li>
+  <li>Deflected 5/5 prompt-injection attacks in character; persona rules held in 27/27 turns across 3 drift runs.</li>
+</ul>
+<div class="row"><div><b>Indonesian Sentiment: IndoBERT vs TF-IDF</b> | PyTorch, Hugging Face Transformers, scikit-learn</div><div class="date">2026</div></div>
+<p class="sub">github.com/FJGB22/indonesian-sentiment · individual, self-initiated</p>
+<ul>
+  <li>Fine-tuned IndoBERT on 10,919 informal Indonesian reviews to macro-F1 0.921 on test against 0.776 for a TF-IDF baseline
+  (paired bootstrap 95% CI for the gain: 0.104 to 0.190), and measured the cost: about 1,000x slower per text on a CPU.</li>
 </ul>
 <div class="row"><div><b>Transfer Learning with Limited Data</b> | PyTorch, torchvision, scikit-learn, Grad-CAM</div><div class="date">2026</div></div>
 <p class="sub">github.com/FJGB22/Tugas05-TransferLearning · Deep Learning course, individual</p>
 <ul>
-  <li>Compared training from scratch, feature extraction, and fine-tuning on ~2,000 images in 10 classes: 48.7% test accuracy from scratch
-  vs 98.0% (macro-F1 0.98) with fine-tuned EfficientNet-B0, checked with a no-augmentation control and Grad-CAM.</li>
+  <li>Raised test accuracy on ~2,000 images in 10 classes from 48.7% (from scratch) to 98.0% with a fine-tuned EfficientNet-B0.</li>
 </ul>
 
 <h2>Organizational Experience</h2>
@@ -101,9 +102,9 @@ Structures, Software Engineering, Embedded Systems; in progress: Speech Recognit
 <h2>Skills</h2>
 <div class="skills">
   <p><b>Programming:</b> Python (primary), SQL; Java, TypeScript, HTML, CSS (foundational)</p>
-  <p><b>AI &amp; ML:</b> PyTorch, transfer learning, model evaluation; LLM integration (Gemini API, OpenAI-compatible clients), prompt &amp; persona design, speech-to-text (faster-whisper), text-to-speech (edge-tts, Piper), voice activity detection</p>
+  <p><b>AI &amp; ML:</b> PyTorch, Hugging Face Transformers, transfer learning, model evaluation; LLM integration (Gemini, OpenAI-compatible APIs), prompt &amp; persona design, faster-whisper, edge-tts, Piper, VAD</p>
   <p><b>Backend:</b> asyncio, threading, WebSocket servers, JSON protocol design, mDNS service discovery</p>
-  <p><b>Tools &amp; Practices:</b> Git &amp; GitHub, VS Code, pytest, Ruff, pre-commit hooks, benchmarking, AI-assisted development, Figma, Canva</p>
+  <p><b>Tools &amp; Practices:</b> Git &amp; GitHub, VS Code, pytest, Ruff, pre-commit hooks, benchmarking, Figma, Canva</p>
   <p><b>Soft Skills:</b> Formal &amp; technical documentation, event leadership, mentoring</p>
   <p><b>Spoken Languages:</b> Indonesian (native), English (intermediate)</p>
 </div>
